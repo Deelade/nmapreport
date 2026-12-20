@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Demo parse (web server, expected exit code 0)
+        run: python -m nmapreport parse examples/web-server.xml --format text
+      - name: Demo parse (exposed database, expected exit code 1)
+        run: |
+          set +e
+          python -m nmapreport parse examples/exposed-db.xml --format text
+          code=$?
+          test "$code" -eq 1
+      - name: Demo parse (JSON file, expected exit code 1)
+        run: |
+          set +e
+          python -m nmapreport parse examples/mixed-network.xml --format json -o "${RUNNER_TEMP}/nmapreport.json"
+          code=$?
+          test "$code" -eq 1
+          test -s "${RUNNER_TEMP}/nmapreport.json"
+      - name: Demo rules listing
+        run: python -m nmapreport rules > /dev/null
