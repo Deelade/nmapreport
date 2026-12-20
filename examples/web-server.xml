@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -oX examples/web-server.xml 10.0.0.5" start="1766200000" startstr="Sat Dec 20 02:00:00 2026" version="7.94" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="1000" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1766200001" endtime="1766200006">
+<status state="up" reason="syn-ack" reason_ttl="64"/>
+<address addr="10.0.0.5" addrtype="ipv4"/>
+<address addr="00:16:3E:AA:BB:CC" addrtype="mac" vendor="Xensource"/>
+<hostnames>
+<hostname name="web01.example.com" type="PTR"/>
+</hostnames>
+<ports>
+<extraports state="closed" count="995"/>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="9.6p1" extrainfo="Ubuntu Linux; protocol 2.0" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:9.6p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="Apache httpd" version="2.4.61" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.4.61</cpe></service></port>
+<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="Apache httpd" version="2.4.61" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.4.61</cpe></service></port>
+<port protocol="tcp" portid="3306"><state state="closed" reason="reset" reason_ttl="64"/><service name="mysql" method="table" conf="3"/></port>
+<port protocol="tcp" portid="8080"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="http-proxy" method="table" conf="3"/></port>
+</ports>
+<os>
+<osmatch name="Linux 4.15 - 5.8" accuracy="95"/>
+<osmatch name="Linux 5.0 - 5.4" accuracy="90"/>
+</os>
+</host>
+<runstats><finished time="1766200010" timestr="Sat Dec 20 02:00:10 2026" elapsed="9.42" summary="Nmap done at Sat Dec 20 02:00:10 2026; 1 IP address (1 host up) scanned in 9.42 seconds" exit="success"/><hosts up="1" down="0" total="1"/></runstats>
+</nmaprun>

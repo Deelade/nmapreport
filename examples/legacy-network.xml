@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -sU -oX examples/legacy-network.xml 10.0.1.0/24" start="1766200300" startstr="Sat Dec 20 02:05:00 2026" version="7.94" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="1000" services="1-1000"/>
+<scaninfo type="udp" protocol="udp" numservices="100" services="1-100"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1766200301" endtime="1766200306">
+<status state="up" reason="syn-ack" reason_ttl="64"/>
+<address addr="10.0.1.12" addrtype="ipv4"/>
+<address addr="00:16:3E:AA:CD:12" addrtype="mac" vendor="Xensource"/>
+<hostnames>
+<hostname name="legacy.example.com" type="PTR"/>
+</hostnames>
+<ports>
+<extraports state="closed" count="992"/>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="5.3" extrainfo="protocol 2.0" method="probed" conf="10"><cpe>cpe:/o:linux:linux_kernel</cpe></service></port>
+<port protocol="tcp" portid="23"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="telnet" product="Linux telnetd" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="Apache httpd" version="2.2.15" method="probed" conf="10"/></port>
+<port protocol="udp" portid="69"><state state="open" reason="udp-response" reason_ttl="64"/><service name="tftp" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="110"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="pop3" product="Courier pop3d" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="143"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="imap" product="Courier Imapd" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="512"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="exec" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="2375"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="docker" product="Docker" version="24.0.7" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="9000"><state state="open" reason="syn-ack" reason_ttl="64"/></port>
+</ports>
+<os>
+<osmatch name="Linux 2.6.32 - 3.10" accuracy="96"/>
+</os>
+</host>
+<host starttime="1766200310" endtime="1766200315">
+<status state="up" reason="syn-ack" reason_ttl="128"/>
+<address addr="10.0.1.13" addrtype="ipv4"/>
+<address addr="00:16:3E:AA:CD:13" addrtype="mac" vendor="Xensource"/>
+<hostnames>
+<hostname name="win.example.com" type="PTR"/>
+</hostnames>
+<ports>
+<extraports state="closed" count="994"/>
+<port protocol="tcp" portid="21"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="ftp" product="vsftpd" version="2.3.4" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="139"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="netbios-ssn" product="Microsoft Windows netbios-ssn" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="microsoft-ds" product="Microsoft Windows SMB" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="3389"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="ms-wbt-server" product="Microsoft Terminal Services" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="5984"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="http" product="CouchDB" version="3.3.2" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="6443"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="http" product="Kubernetes API" tunnel="ssl" method="probed" conf="10"/></port>
+</ports>
+</host>
+<host starttime="1766200320" endtime="1766200322">
+<status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.0.1.14" addrtype="ipv4"/>
+<ports>
+<extraports state="closed" count="998"/>
+<port protocol="tcp" portid="8080"><state state="closed" reason="reset" reason_ttl="64"/><service name="http-proxy" method="table" conf="3"/></port>
+<port protocol="tcp" portid="9100"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="jetdirect" method="table" conf="3"/></port>
+</ports>
+</host>
+<runstats><finished time="1766200330" timestr="Sat Dec 20 02:05:30 2026" elapsed="30.12" summary="Nmap done at Sat Dec 20 02:05:30 2026; 256 IP addresses (3 hosts up) scanned in 30.12 seconds" exit="success"/><hosts up="3" down="0" total="3"/></runstats>
+</nmaprun>
